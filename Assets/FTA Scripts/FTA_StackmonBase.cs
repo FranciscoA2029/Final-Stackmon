@@ -18,6 +18,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     [SerializeField] bool ally;
     
     int hitPoints;
+    int maxHitPoints;
     int attack;
     [SerializeField] int exp;
     [SerializeField] int stage = 0;
@@ -78,14 +79,17 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             case 0:
                 hitPoints = Random.Range(4, 6);
+                maxHitPoints = hitPoints;
                 attack = Random.Range(2, 3);
                 break;
             case 1:
                 hitPoints = Random.Range(8, 13);
+                maxHitPoints = hitPoints;
                 attack = Random.Range(4, 5);
                 break;
             case 2:
                 hitPoints = Random.Range(15, 22);
+                maxHitPoints = hitPoints;
                 attack = Random.Range(6, 8);
                 break;
             default:
@@ -157,6 +161,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             enemy.IsBusy();
             Destroy(this.gameObject);
+            enemy.GetComponent<SpriteRenderer>().flipY = false;
             return;
         }else if (enemy.hitPoints <= 0)
         {
@@ -183,6 +188,10 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public void Feeding(int xp)
     {
         this.exp += xp;
+        if (this.hitPoints < maxHitPoints)
+        {
+            hitPoints += 2;
+        }
         //Debug.Log(this.exp);
     }
 
