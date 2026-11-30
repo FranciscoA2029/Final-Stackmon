@@ -63,7 +63,6 @@ public class FTA_CardBaseScript : MonoBehaviour
     void MoveWithCard()
     {
         this.transform.position = mouseWorldPos;
-        
     }
 
     void CheckCardMovement()
