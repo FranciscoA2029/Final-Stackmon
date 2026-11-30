@@ -3,6 +3,7 @@ using System.Diagnostics;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEditor;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
 public class FTA_StackmonBase : FTA_CardBaseScript
 {
@@ -142,6 +143,31 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     void Combat(FTA_StackmonBase enemy)
     {
         assumeCombatPosition(enemy);
+        this.IsBusy();
+        enemy.IsBusy();
+        goTurn(enemy);
+        
+    }
+
+    async void goTurn(FTA_StackmonBase enemy)
+    {
+        this.Attack(enemy);
+        enemy.Attack(this);
+        if (this.hitPoints <= 0)
+        {
+            enemy.IsBusy();
+            Destroy(this.gameObject);
+            return;
+        }else if (enemy.hitPoints <= 0)
+        {
+            this.IsBusy();
+            Destroy(enemy.gameObject);
+            return;
+        }
+        Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
+        Debug.Log("Ally Attack" + this.attack + ", Enemy Attack: " + enemy.attack);
+        await Awaitable.WaitForSecondsAsync(2f);
+        goTurn(enemy);
     }
 
     void assumeCombatPosition(FTA_StackmonBase enemy)
@@ -163,5 +189,22 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public bool CheckAlly()
     {
         return ally;
+    }
+
+    public void Attack(FTA_StackmonBase enemy)
+    {
+        enemy.hitPoints -= this.attack * GetElementMultiplier(this.stackmonType, enemy.stackmonType);
+    }
+
+    private int GetElementMultiplier(StackType attackType, StackType defendType)
+    {
+        return (attackType, defendType) switch
+        {   
+            (StackType.Fire, StackType.Grass) => 2,
+            (StackType.Water, StackType.Fire) => 2,
+            (StackType.Grass, StackType.Water) => 2,
+
+            _ => 1
+        };
     }
 }
