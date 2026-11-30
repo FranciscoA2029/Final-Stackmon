@@ -75,7 +75,7 @@ public class FTA_CardBaseScript : MonoBehaviour
            // Makes sure that it's this card's collier that was hit.
             if (hitCollider != null && hitCollider == myBox)
             {
-                Debug.Log("is clicked");
+                //Debug.Log("is clicked");
                 currentlyDraggedCard = this;
                 dragOffset = (Vector2)transform.position - mouseWorldPos;
             }
