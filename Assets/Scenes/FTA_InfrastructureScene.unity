@@ -471,7 +471,8 @@ MonoBehaviour:
   _enemySpawns: {fileID: 3710782255349679763, guid: 73093a925f5c36d4bb0b19cb8acfdbfa, type: 3}
   _timeMax: 20
   _timeStep: 1
-  _debugText: {fileID: 484802623}
+  _debug: 1
+  _debugText1: {fileID: 484802623}
 --- !u!4 &1684792269
 Transform:
   m_ObjectHideFlags: 0

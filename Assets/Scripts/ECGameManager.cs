@@ -6,7 +6,6 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    bool debug;
     
     private PlayerInput _playerInput;
     Vector2 WorldMousePos;
@@ -24,17 +23,17 @@ public class GameManager : MonoBehaviour
     int _round;
     float spacing = 2f;
 
+    [SerializeField] bool _debug;
     [SerializeField] TextMeshProUGUI _debugText1;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        debug = true;
         _playerInput = GetComponent<PlayerInput>();
         _cardPacks = new  List<CardPack>();
         _cards = new List<FTA_CardBaseScript>();
-        if (debug)
+        if (_debug)
         {
             _debugText1.gameObject.SetActive(true);
             _debugText1.text = "Pre-Round";
