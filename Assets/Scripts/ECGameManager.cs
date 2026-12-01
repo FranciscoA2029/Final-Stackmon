@@ -6,14 +6,18 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+    int _playerHealth = 10;
+    PlayerInput _playerInput;
     
-    private PlayerInput _playerInput;
+    
     Vector2 WorldMousePos;
     Vector2 ScreenMousePos;
+
+    bool finishStart = false;
     [SerializeField] CardPack _cardPack;
     [SerializeField] FTA_CardBaseScript _enemySpawns;
-    private List<CardPack> _cardPacks;
-    private List<FTA_CardBaseScript> _cards;
+    List<CardPack> _cardPacks;
+    List<FTA_CardBaseScript> _cards;
 
     //timer attributes
     float _time = 0;
@@ -24,7 +28,9 @@ public class GameManager : MonoBehaviour
     float spacing = 2f;
 
     [SerializeField] bool _debug;
+    [SerializeField] TextMeshProUGUI _gameText1;
     [SerializeField] TextMeshProUGUI _debugText1;
+    [SerializeField] TextMeshProUGUI _cardInfoText1;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -33,15 +39,18 @@ public class GameManager : MonoBehaviour
         _playerInput = GetComponent<PlayerInput>();
         _cardPacks = new  List<CardPack>();
         _cards = new List<FTA_CardBaseScript>();
+        _gameText1.text = "Pre-Round";
+        _gameText1.text += "\nHealth: " + _playerHealth;
         if (_debug)
         {
             _debugText1.gameObject.SetActive(true);
-            _debugText1.text = "Pre-Round";
+
         }
         else
         {
             _debugText1.gameObject.SetActive(false);
         }
+        SpawnCardPack(0,0);
         ResetTimer();
     }
 
@@ -58,22 +67,38 @@ public class GameManager : MonoBehaviour
             RestartLevel();
         }
 
-        if (_playerInput.actions["Spawn"].triggered)
+        if (_debug)
         {
-            //Debug.Log("X: " + ScreenMousePos.x + ", Y: " + ScreenMousePos.y);
-            SpawnCardPack();
+            if (_playerInput.actions["Spawn"].triggered)
+            {
+                //Debug.Log("X: " + ScreenMousePos.x + ", Y: " + ScreenMousePos.y);
+                SpawnCardPack();
+            }
         }
 
-        
+
         //uncomment if need check mouse position on screen
         // if (Mouse.current.leftButton.wasPressedThisFrame)
         // {
         //     Debug.Log(ScreenMousePos);
         // }
-        
-        UpdateTime();
+
+
+        if (!finishStart)
+        {
+            
+            
+        }
+        else
+        {
+            UpdateTime();
+        }
+
+        TextUpdate();
 
     }
+
+
 
     void SpawnCardPack()
     {
@@ -81,10 +106,21 @@ public class GameManager : MonoBehaviour
         Debug.Log(_cardPacks.Count);
     }
 
+    void SpawnCardPack(float posx, float posy)
+    {
+        _cardPacks.Add(Instantiate(_cardPack, new Vector3(posx, posy, 0), Quaternion.identity));
+        //Debug.Log(_cardPacks.Count);
+    }
+
     public void AddCard(FTA_CardBaseScript card)
     {
         _cards.Add(card);
-        Debug.Log(_cards.Count);
+        //Debug.Log(_cards.Count);
+    }
+
+    public void DeleteCard(FTA_CardBaseScript card)
+    {
+        _cards.Remove(card);
     }
 
     void RestartLevel()
@@ -115,12 +151,32 @@ public class GameManager : MonoBehaviour
             float _x = (i - (_round - 1) / 2f) * spacing;
             SpawnEnemy(_x, -3.5f);
         }
-        _debugText1.text = "Round " + _round;
+    }
+
+    void TextUpdate()
+    {
+        _gameText1.text = "Round " + _round;
+        _gameText1.text += "\nHealth: " + _playerHealth;
+        _debugText1.text = "Total Cards on Field: " + _cards.Count;
     }
 
     void SpawnEnemy(float posX, float posY)
     {
         Instantiate(_enemySpawns,  new Vector3(posX, posY, 0), Quaternion.identity);
+    }
+
+    public void AddInformation(FTA_CardBaseScript card)
+    {
+        string cardInfo = card.Info();
+        _cardInfoText1.gameObject.SetActive(true);
+        _cardInfoText1.text = cardInfo;
+        _cardInfoText1.transform.position = new Vector3(card.transform.position.x, card.transform.position.y-1.35f, 0);
+
+    }
+
+    public void ResetInformationString()
+    {
+        _cardInfoText1.gameObject.SetActive(false);
     }
 
 }

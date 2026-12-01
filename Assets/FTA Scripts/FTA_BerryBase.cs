@@ -71,6 +71,7 @@ public class FTA_BerryBase : FTA_CardBaseScript
                     {
                         stackmon.Feeding(berryValue);
                         Destroy(this.gameObject);
+                        _gameManager.DeleteCard(this);
                     }
                 }
 
@@ -78,5 +79,9 @@ public class FTA_BerryBase : FTA_CardBaseScript
             }
 
         }
+    }
+    public override string Info()
+    {
+        return "Class: Berry \nType: " + myID + "\nXP: " +  berryValue;
     }
 }

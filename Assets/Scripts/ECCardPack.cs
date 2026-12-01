@@ -12,12 +12,12 @@ public class CardPack : MonoBehaviour
     [SerializeField] FTA_CardBaseScript EnemyCard;
     [SerializeField] FTA_CardBaseScript BerryCard;
     
-    private GameManager gameManager;
+    private GameManager _gameManager;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gameManager = FindFirstObjectByType<GameManager>();
+        _gameManager = FindFirstObjectByType<GameManager>();
     }
 
     // Update is called once per frame
@@ -54,12 +54,12 @@ public class CardPack : MonoBehaviour
         // gameManager.AddCard(Instantiate(Card, new Vector3(Random.Range(transform.position.x-2, transform.position.x+2),
         //     Random.Range(transform.position.y-2, transform.position.y+2),0), Quaternion.identity));
 
-        Instantiate(AllyCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
-            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity);
-        Instantiate(BerryCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
-            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity);
-        Instantiate(BerryCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
-            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity);
+        _gameManager.AddCard(Instantiate(AllyCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
+            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity));
+        _gameManager.AddCard(Instantiate(BerryCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
+            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity));
+        _gameManager.AddCard(Instantiate(BerryCard, new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
+            Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity));
 
     }
     

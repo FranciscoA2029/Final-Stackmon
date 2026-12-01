@@ -32,7 +32,8 @@ public class FTA_CardBaseScript : MonoBehaviour
 
     Vector2 mouseWorldPos;
     Vector2 mouseScreenPos;
-    
+
+    protected GameManager _gameManager;
         
     protected virtual void Start()
     {
@@ -42,6 +43,7 @@ public class FTA_CardBaseScript : MonoBehaviour
         //myBody = this.GetComponent<Rigidbody2D>();
         myBox = this.GetComponent<BoxCollider2D>();
         isBusy = false;
+        _gameManager = FindFirstObjectByType<GameManager>();
     }
 
     // Update is called once per frame
@@ -65,12 +67,13 @@ public class FTA_CardBaseScript : MonoBehaviour
         this.transform.position = mouseWorldPos;
     }
 
-    void CheckCardMovement()
+    protected virtual void CheckCardMovement()
     {
 
+        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
         if (Mouse.current.leftButton.wasPressedThisFrame && currentlyDraggedCard == null && !this.isBusy)
         {
-            Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
+            hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
 
            // Makes sure that it's this card's collier that was hit.
             if (hitCollider != null && hitCollider == myBox)
@@ -95,6 +98,14 @@ public class FTA_CardBaseScript : MonoBehaviour
 
         }
         
+        if (hitCollider != null && hitCollider == myBox)
+        {
+            _gameManager.AddInformation(this);
+        }
+        else if(hitCollider == null)
+        {
+            _gameManager.ResetInformationString();
+        }
         
     }
 
@@ -143,5 +154,15 @@ public class FTA_CardBaseScript : MonoBehaviour
     protected virtual void IsBusy()
     {
         isBusy = !isBusy;
+    }
+
+    public CardType GetCardType()
+    {
+        return this.cardType;
+    }
+    
+    public virtual string Info()
+    {
+        return null;
     }
 }
