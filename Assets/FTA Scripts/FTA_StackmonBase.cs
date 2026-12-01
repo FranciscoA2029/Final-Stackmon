@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Diagnostics;
+using Unity.VisualScripting;
 using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEditor;
 using UnityEngine;
@@ -8,7 +9,7 @@ using Debug = UnityEngine.Debug;
 public class FTA_StackmonBase : FTA_CardBaseScript
 {
     public enum StackType {
-        Normal, Fire, Water, Grass
+        Fire, Water, Grass, Normal
     }
 
     int levelUpMargin1 = 100;
@@ -48,18 +49,16 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         switch (nextStackmonType)
         {
             case 0:
-                stackmonType = StackType.Normal;
-                break;
-            case 1:
                 stackmonType = StackType.Fire;
                 break;
-            case 2:
+            case 1:
                 stackmonType = StackType.Water;
                 break;
-            case 3:
+            case 2:
                 stackmonType = StackType.Grass;
                 break;
-            default:
+            case 3:
+                stackmonType = StackType.Normal;
                 break;
         }
     }
@@ -140,6 +139,9 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 }
 
                 break;
+            case FTA_StationBehavior station:
+                station.DoStationFunction(stackmonType);
+                break;
         }
 
     }
@@ -192,7 +194,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             hitPoints += 2;
         }
-        //Debug.Log(this.exp);
+        // Debug.Log(this.exp);
     }
 
     public bool CheckAlly()
