@@ -4,6 +4,7 @@ using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
+using UnityEngine.InputSystem;
 
 public class FTA_StackmonBase : FTA_CardBaseScript
 {
@@ -124,12 +125,12 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         switch (otherCard)
         {
             case FTA_StackmonBase stackmon:
-                if (stackmon.CheckAlly())
+                if (stackmon.CheckAlly()&&this.ally)
                 {
                     stackmon.GetComponent<SpriteRenderer>().color = Color.green;
                     //do ally stuff
                 }
-                else
+                else if(!stackmon.CheckAlly()&&this.ally)
                 {
                     stackmon.GetComponent<SpriteRenderer>().color = Color.red;
                     if (drop)
@@ -143,6 +144,9 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         }
 
     }
+    
+    
+
     
     void Combat(FTA_StackmonBase enemy)
     {
@@ -215,5 +219,10 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
             _ => 1
         };
+    }
+
+    public override string Info()
+    {
+        return "Class: Stackmon \nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
     }
 }
