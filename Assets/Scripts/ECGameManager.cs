@@ -114,7 +114,7 @@ public class GameManager : MonoBehaviour
         for (int i = 0; i < _round; i++)
         {
             float _x = (i - (_round - 1) / 2f) * spacing;
-            SpawnEnemy(_x, -3.5);
+            SpawnEnemy(_x, -3.5f);
         }
         _debugText1.text = "Round " + _round;
     }
