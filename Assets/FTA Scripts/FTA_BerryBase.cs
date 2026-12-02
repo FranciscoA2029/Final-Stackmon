@@ -7,23 +7,32 @@ using UnityEngine;
 
 public class FTA_BerryBase : FTA_CardBaseScript
 {
-    public enum BerryType
-    {
-        Occa, Pasho, Rindo, Chilan
-    }
+    public enum BerryType {Occa, Pasho, Rindo, Chilan}
+                        // Fire, Water, Grass, Normal
 
     int randomBerry;
     BerryType myID;
     int berryValue;
+    
+    public FTA_BerryBase(int berryType)
+    {
+        myID = (BerryType)berryType;
+    }
+
+    public FTA_BerryBase()
+    {
+        DetermineBerryID();
+    }
     
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
         base.Start();
-        DetermineBerryID();
         DetermineBerryValue();
     }
+
+
     
     protected override void Update()
     {
@@ -47,8 +56,6 @@ public class FTA_BerryBase : FTA_CardBaseScript
             case 3:
                 myID = BerryType.Chilan;
                 break;
-            default:
-                break;
         }
         
     }
@@ -63,7 +70,6 @@ public class FTA_BerryBase : FTA_CardBaseScript
         {
             case FTA_StackmonBase stackmon:
             {
-
                 if (stackmon.CheckAlly())
                 {
                     stackmon.GetComponent<SpriteRenderer>().color = Color.green;
