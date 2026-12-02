@@ -14,6 +14,7 @@ public class FTA_BerryBase : FTA_CardBaseScript
     BerryType myID;
     int berryValue;
     
+    [SerializeField] Sprite[] berrySprites;
    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,6 +35,7 @@ public class FTA_BerryBase : FTA_CardBaseScript
     void DetermineBerryID()
     {
         randomBerry = Random.Range(0, 3);
+        GetComponent<SpriteRenderer>().sprite = berrySprites[randomBerry];
         switch (randomBerry)
         {
             case 0:

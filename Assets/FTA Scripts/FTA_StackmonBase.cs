@@ -18,6 +18,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     int nextStackmonType;
     StackType stackmonType;
     [SerializeField] bool ally;
+
+    [SerializeField] Sprite[] stackmonSprites;
     
     int hitPoints;
     int maxHitPoints;
@@ -47,6 +49,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     protected virtual void DetermineStackmonTypeID()
     {
         nextStackmonType = Random.Range(0, 3);
+        GetComponent<SpriteRenderer>().sprite = stackmonSprites[nextStackmonType];
         switch (nextStackmonType)
         {
             case 0:
