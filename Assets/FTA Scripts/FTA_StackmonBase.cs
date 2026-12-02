@@ -140,7 +140,13 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
                 break;
             case FTA_StationBehavior station:
-                station.DoStationFunction(stackmonType);
+                station.GetComponent<SpriteRenderer>().color = Color.green;
+                if (drop)
+                {
+                    //Debug.Log("interacting");
+                    station.DoStationFunction(stackmonType);
+                }
+
                 break;
         }
 

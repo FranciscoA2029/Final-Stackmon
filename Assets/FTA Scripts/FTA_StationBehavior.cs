@@ -13,13 +13,10 @@ public class FTA_StationBehavior : FTA_CardBaseScript
     [SerializeField] int produceAmount;
     
     [SerializeField] FTA_BerryBase _berryDrop;
-    private List<FTA_BerryBase> _BerryDrops;
-    Vector3 myPosition;
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
-        _BerryDrops = new List<FTA_BerryBase>();
         produceAmount = 3;
         stationID = stationType.BerryBush;
         base.Start();
@@ -27,9 +24,10 @@ public class FTA_StationBehavior : FTA_CardBaseScript
 
     protected override void Update()
     {
-        myPosition = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         base.Update();
+        
     }
+    
 
     public void DoStationFunction(FTA_StackmonBase.StackType interacterType)
     {
@@ -115,31 +113,53 @@ public class FTA_StationBehavior : FTA_CardBaseScript
                     break;
             }
             produceAmount--;
+            if(produceAmount <= 0)
+            {
+                _gameManager.DeleteCard(this);
+                Destroy(this.GameObject());
+            }
         }
-        else if (produceAmount <= 0) Destroy(this.GameObject());
+
     }
 
     protected void SpawnOccaBerry()
     {
-        _berryDrop = new FTA_BerryBase(0);
-        _BerryDrops.Add(Instantiate(_berryDrop, myPosition, Quaternion.identity));
+        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
+                                      Random.Range(transform.position.y-1, transform.position.y+1), 0);
+        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
+        newBerry.Initialize(0);
+        _gameManager.AddCard(newBerry);
     }
 
     protected void SpawnPashoBerry()
     {
-        _berryDrop = new FTA_BerryBase(1);
-        _BerryDrops.Add(Instantiate(_berryDrop, myPosition, Quaternion.identity));
+        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
+            Random.Range(transform.position.y-1, transform.position.y+1), 0);
+        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
+        newBerry.Initialize(1);
+        _gameManager.AddCard(newBerry);
     }
 
     protected void SpawnRindoBerry()
     {
-        _berryDrop = new FTA_BerryBase(2);
-        _BerryDrops.Add(Instantiate(_berryDrop, myPosition, Quaternion.identity));
+        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
+            Random.Range(transform.position.y-1, transform.position.y+1), 0);
+        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
+        newBerry.Initialize(2);
+        _gameManager.AddCard(newBerry);
     }
 
     protected void SpawnChilanBerry()
     {
-        _berryDrop = new FTA_BerryBase(3);
-        _BerryDrops.Add(Instantiate(_berryDrop, myPosition, Quaternion.identity));
+        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
+            Random.Range(transform.position.y-1, transform.position.y+1), 0);
+        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
+        newBerry.Initialize(3);
+        _gameManager.AddCard(newBerry);
+    }
+    
+    public override string Info()
+    {
+        return "Class: BerryBush";
     }
 }

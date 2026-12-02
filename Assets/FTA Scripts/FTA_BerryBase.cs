@@ -13,38 +13,24 @@ public class FTA_BerryBase : FTA_CardBaseScript
     int randomBerry;
     BerryType myID;
     int berryValue;
-    bool hasAssigned = false;
     
-    public FTA_BerryBase(int berryType)
-    {
-        myID = (BerryType)berryType;
-        hasAssigned = true;
-    }
-
-    public FTA_BerryBase()
-    {
-        
-    }
-    
+   
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
         base.Start();
-        if (!hasAssigned)
-        {
-            DetermineBerryID();
-        }
+        DetermineBerryID();
         DetermineBerryValue();
     }
-
-
     
-    protected override void Update()
-    {
-        base.Update();
-    }
 
+    public void Initialize(int berryType)
+    {
+        myID = (BerryType)berryType;
+    }
+    
+    
     void DetermineBerryID()
     {
         randomBerry = Random.Range(0, 3);
