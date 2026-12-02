@@ -88,7 +88,7 @@ public class GameManager : MonoBehaviour
         // }
 
 
-        if (!finishStart)
+        if (finishStart)
         {
             
             if (_tutorialSteps == 0)

@@ -9,9 +9,7 @@ using UnityEngine.InputSystem;
 
 public class FTA_StackmonBase : FTA_CardBaseScript
 {
-    public enum StackType {
-        Fire, Water, Grass, Normal
-    }
+    public enum StackType {Fire, Water, Grass, Normal}
 
     int levelUpMargin1 = 100;
     
