@@ -152,5 +152,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FTA_StackmonBase
   ally: 1
+  stackmonSprites:
+  - {fileID: 4546216222839700339, guid: 2a8f3ba5e8546dd40a098e537a35df86, type: 3}
+  - {fileID: -189476731129163365, guid: 432cd2283307a734ab233b04f6a7648a, type: 3}
+  - {fileID: -1254461433227889503, guid: 08e0e9062acdd8a46a155c5d35df2229, type: 3}
+  - {fileID: 7640722206417003993, guid: 6801306a0341a0848bb0814a69254ccf, type: 3}
   exp: 0
   stage: 0

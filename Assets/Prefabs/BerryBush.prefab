@@ -154,3 +154,8 @@ MonoBehaviour:
   stationID: 0
   produceAmount: 3
   _berryDrop: {fileID: 5091602885602370860, guid: 745fc4cacadc7fb4d93b636e82cefc6e, type: 3}
+  berrySprites:
+  - {fileID: 3840669754812678891, guid: 08aa78bf8e270da49b0020b6031617b8, type: 3}
+  - {fileID: 2912297781628502651, guid: c88220326411b3645829dd3ce2aadc3e, type: 3}
+  - {fileID: -3188702180127858350, guid: 93a34ef0fbadb7e4eb2df86cf6dd33c0, type: 3}
+  - {fileID: 4033355307889638888, guid: dd906904026dc924cbe062843cf529ec, type: 3}

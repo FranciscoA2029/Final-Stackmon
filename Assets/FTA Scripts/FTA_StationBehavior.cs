@@ -13,6 +13,8 @@ public class FTA_StationBehavior : FTA_CardBaseScript
     [SerializeField] int produceAmount;
     
     [SerializeField] FTA_BerryBase _berryDrop;
+
+    
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
