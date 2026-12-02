@@ -113,7 +113,6 @@ public class FTA_StackmonBase : FTA_CardBaseScript
             stage++;
             exp -= 3 * levelUpMargin1;
             DetermineStackmonStats();
-            
             // CHANGE SPRITE INTO NEXT STAGE
         }
 
