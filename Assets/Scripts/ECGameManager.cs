@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -31,6 +32,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI _gameText1;
     [SerializeField] TextMeshProUGUI _debugText1;
     [SerializeField] TextMeshProUGUI _cardInfoText1;
+    [SerializeField] TextMeshProUGUI _tutorialText1;
+
+    int _tutorialSteps = 0;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -87,6 +91,31 @@ public class GameManager : MonoBehaviour
         if (!finishStart)
         {
             
+            if (_tutorialSteps == 0)
+            {
+                _tutorialText1.transform.position = new Vector3(0, -4, 0);
+                _tutorialText1.text =
+                    "Welcome to Stackmons! \nRight Click on the Card Pack to Unlock Your First Stackmon!";
+                _tutorialText1.gameObject.SetActive(true);
+                _tutorialSteps++;
+
+            }
+            else if (_cards.Count == 3 && _tutorialSteps == 1)
+            {
+                _tutorialText1.text =
+                    "Good Job! \n Now Drag Your New Stackmon on Top of a Bush Card to Get Berries!";
+                _tutorialSteps++;
+            }else if (_cards.Count > 3 && _tutorialSteps == 2)
+            {
+                _tutorialText1.text = "Now Drag the Berry Card on Top of Your Stackmon to Feed it!"+
+                                      "\n Feeding Stackmon Will Increase Its XP! \n If Your Stackmon Has Enough HP, It'll Evolve and Grow Stronger!"+
+                                      "\nTry Feeding Your Stackmon All The Berries!"
+                                      ;
+                _tutorialSteps++;
+            }else if (_cards.Count <= 1 && _tutorialSteps == 3)
+            {
+                _tutorialText1.text = "Congradulations! You Have Finished the Tutorial! Try to Survive As Long As Possible! Good Luck!";
+            }
             
         }
         else

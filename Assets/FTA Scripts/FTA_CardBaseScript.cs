@@ -70,6 +70,15 @@ public class FTA_CardBaseScript : MonoBehaviour
     {
 
         Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
+        
+        if (hitCollider != null && hitCollider == myBox)
+        {
+            _gameManager.AddInformation(this);
+        }
+        else if(hitCollider == null || Mouse.current.leftButton.isPressed)
+        {
+            _gameManager.ResetInformationString();
+        }
         if (Mouse.current.leftButton.wasPressedThisFrame && currentlyDraggedCard == null && !this.isBusy)
         {
             hitCollider = Physics2D.OverlapPoint(mouseWorldPos);
@@ -97,14 +106,7 @@ public class FTA_CardBaseScript : MonoBehaviour
 
         }
         
-        if (hitCollider != null && hitCollider == myBox)
-        {
-            _gameManager.AddInformation(this);
-        }
-        else if(hitCollider == null)
-        {
-            _gameManager.ResetInformationString();
-        }
+
         
     }
 
