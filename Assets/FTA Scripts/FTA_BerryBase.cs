@@ -13,15 +13,17 @@ public class FTA_BerryBase : FTA_CardBaseScript
     int randomBerry;
     BerryType myID;
     int berryValue;
+    bool hasAssigned = false;
     
     public FTA_BerryBase(int berryType)
     {
         myID = (BerryType)berryType;
+        hasAssigned = true;
     }
 
     public FTA_BerryBase()
     {
-        DetermineBerryID();
+        
     }
     
     
@@ -29,6 +31,10 @@ public class FTA_BerryBase : FTA_CardBaseScript
     protected override void Start()
     {
         base.Start();
+        if (!hasAssigned)
+        {
+            DetermineBerryID();
+        }
         DetermineBerryValue();
     }
 
