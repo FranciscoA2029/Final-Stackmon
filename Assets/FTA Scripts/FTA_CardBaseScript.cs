@@ -37,7 +37,6 @@ public class FTA_CardBaseScript : MonoBehaviour
         
     protected virtual void Start()
     {
-        string identity = null;
         UpdateMousePosition();
         holdCard = InputSystem.actions.FindAction("Hold");
         //myBody = this.GetComponent<Rigidbody2D>();
