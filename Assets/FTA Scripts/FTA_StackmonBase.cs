@@ -217,6 +217,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public void Attack(FTA_StackmonBase enemy)
     {
         enemy.hitPoints -= this.attack * GetElementMultiplier(this.stackmonType, enemy.stackmonType);
+        enemy._gameManager.SpawnDamageNumber(this.attack, enemy.transform.position);
     }
 
     private int GetElementMultiplier(StackType attackType, StackType defendType)
