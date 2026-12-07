@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
         {
             _debugText1.gameObject.SetActive(false);
         }
-        SpawnCardPack(0,0);
+        SpawnBaseCardPack();
         //ResetTimer();
     }
 
@@ -84,7 +84,7 @@ public class GameManager : MonoBehaviour
             if (_playerInput.actions["Spawn"].triggered)
             {
                 //Debug.Log("X: " + ScreenMousePos.x + ", Y: " + ScreenMousePos.y);
-                SpawnCardPack();
+                SpawnCardPack(ScreenMousePos.x, ScreenMousePos.y);
             }
         }
 
@@ -143,16 +143,23 @@ public class GameManager : MonoBehaviour
 
 
 
-    void SpawnCardPack()
+
+
+    void SpawnBaseCardPack()
     {
-        _cardPacks.Add(Instantiate(_cardPack, new Vector3(ScreenMousePos.x, ScreenMousePos.y, 0), Quaternion.identity));
-        Debug.Log(_cardPacks.Count);
+        CardPack newCardPack = Instantiate(_cardPack, new Vector3(0, 0, 0), Quaternion.identity);
+        newCardPack.FillBaseCards();
+        _cardPacks.Add(newCardPack);
+        
     }
 
-    void SpawnCardPack(float posx, float posy)
+    public void SpawnCardPack(float posx, float posy)
     {
-        _cardPacks.Add(Instantiate(_cardPack, new Vector3(posx, posy, 0), Quaternion.identity));
-        //Debug.Log(_cardPacks.Count);
+       
+        
+        CardPack newCardPack = Instantiate(_cardPack, new Vector3(posx,posy, 0), Quaternion.identity);
+        newCardPack.Randomize();
+        _cardPacks.Add(newCardPack);
     }
 
     public void AddCard(FTA_CardBaseScript card)

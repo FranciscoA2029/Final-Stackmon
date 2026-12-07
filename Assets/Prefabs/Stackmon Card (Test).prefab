@@ -159,3 +159,4 @@ MonoBehaviour:
   - {fileID: 7640722206417003993, guid: 6801306a0341a0848bb0814a69254ccf, type: 3}
   exp: 0
   stage: 0
+  cardPack: {fileID: 6259530561019534385, guid: 14595808ca7dc4748a1e5b82f1cb42c8, type: 3}
