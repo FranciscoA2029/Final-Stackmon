@@ -88,6 +88,7 @@ public class FTA_CardBaseScript : MonoBehaviour
             {
                 //Debug.Log("is clicked");
                 currentlyDraggedCard = this;
+                this.GetComponent<SpriteRenderer>().sortingOrder = 10;
                 dragOffset = (Vector2)transform.position - mouseWorldPos;
             }
         }
@@ -103,6 +104,7 @@ public class FTA_CardBaseScript : MonoBehaviour
         {
             currentlyDraggedCard = null;
             checkOtherCards(true);
+            this.GetComponent<SpriteRenderer>().sortingOrder = 0;
 
         }
         
