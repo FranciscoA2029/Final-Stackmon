@@ -25,7 +25,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     
     int nextStackmonType;
     StackType stackmonType;
-    NameType name;
+    NameType stackmonName;
     [SerializeField] bool ally;
 
     [SerializeField] Sprite[] stackmonSprites;
@@ -65,19 +65,19 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             case 0:
                 stackmonType = StackType.Fire;
-                name = NameType.Slugma;
+                stackmonName = NameType.Slugma;
                 break;
             case 1:
                 stackmonType = StackType.Water;
-                name = NameType.Spheal;
+                stackmonName = NameType.Spheal;
                 break;
             case 2:
                 stackmonType = StackType.Grass;
-                name = NameType.Sewaddle;
+                stackmonName = NameType.Sewaddle;
                 break;
             case 3:
                 stackmonType = StackType.Normal;
-                name = NameType.Rattata;
+                stackmonName = NameType.Rattata;
                 break;
         }
     }
@@ -113,16 +113,16 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        name = NameType.Magcargo;
+                        stackmonName = NameType.Magcargo;
                         break;
                     case StackType.Water:
-                        name = NameType.Sealeo;
+                        stackmonName = NameType.Sealeo;
                         break;
                     case StackType.Grass:
-                        name = NameType.Swadloon;
+                        stackmonName = NameType.Swadloon;
                         break;
                     case StackType.Normal:
-                        name = NameType.Raticate;
+                        stackmonName = NameType.Raticate;
                         break;
                 }
                 break;
@@ -133,16 +133,16 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        name = NameType.Escargeant;
+                        stackmonName = NameType.Escargeant;
                         break;
                     case StackType.Water:
-                        name = NameType.Walrein;
+                        stackmonName = NameType.Walrein;
                         break;
                     case StackType.Grass:
-                        name = NameType.Leavanny;
+                        stackmonName = NameType.Leavanny;
                         break;
                     case StackType.Normal:
-                        name = NameType.RatiKing;
+                        stackmonName = NameType.RatiKing;
                         break;
                 }
                 break;
@@ -231,8 +231,9 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         }else if (enemy.hitPoints <= 0)
         {
             this.IsBusy();
-            Destroy(enemy.gameObject);
+            _gameManager.DeleteEnemies(enemy);
             enemy.DropItem();
+            Destroy(enemy.gameObject);
             return;
         }
         Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
@@ -298,8 +299,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public override string Info()
     {
         if(ally)
-        return name + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
-        return "Enemy " + name  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        return stackmonName + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        return "Enemy " + stackmonName  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
     }
     
 }
