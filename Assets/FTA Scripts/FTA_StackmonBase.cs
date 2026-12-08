@@ -13,10 +13,19 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         Fire, Water, Grass, Normal
     }
 
+    public enum NameType
+    {
+        Slugma, Magcargo, Escargeant,
+        Spheal, Sealeo, Walrein,
+        Sewaddle, Swadloon, Leavanny,
+        Rattata, Raticate, RatiKing,
+    }
+
     int levelUpMargin1 = 100;
     
     int nextStackmonType;
     StackType stackmonType;
+    NameType name;
     [SerializeField] bool ally;
 
     [SerializeField] Sprite[] stackmonSprites;
@@ -56,17 +65,27 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             case 0:
                 stackmonType = StackType.Fire;
+                name = NameType.Slugma;
                 break;
             case 1:
                 stackmonType = StackType.Water;
+                name = NameType.Spheal;
                 break;
             case 2:
                 stackmonType = StackType.Grass;
+                name = NameType.Sewaddle;
                 break;
             case 3:
                 stackmonType = StackType.Normal;
+                name = NameType.Rattata;
                 break;
         }
+    }
+
+    public void scaling(int round)
+    {
+        this.attack += (int)(round-1)/4;
+        this.hitPoints += round-1;
     }
 
     protected virtual void DetermineStackmonStats()
@@ -91,11 +110,41 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 hitPoints = Random.Range(8, 13);
                 maxHitPoints = hitPoints;
                 attack = Random.Range(4, 5);
+                switch (stackmonType)
+                {
+                    case StackType.Fire:
+                        name = NameType.Magcargo;
+                        break;
+                    case StackType.Water:
+                        name = NameType.Sealeo;
+                        break;
+                    case StackType.Grass:
+                        name = NameType.Swadloon;
+                        break;
+                    case StackType.Normal:
+                        name = NameType.Raticate;
+                        break;
+                }
                 break;
             case 2:
                 hitPoints = Random.Range(15, 22);
                 maxHitPoints = hitPoints;
                 attack = Random.Range(6, 8);
+                switch (stackmonType)
+                {
+                    case StackType.Fire:
+                        name = NameType.Escargeant;
+                        break;
+                    case StackType.Water:
+                        name = NameType.Walrein;
+                        break;
+                    case StackType.Grass:
+                        name = NameType.Leavanny;
+                        break;
+                    case StackType.Normal:
+                        name = NameType.RatiKing;
+                        break;
+                }
                 break;
             default:
                 break;
@@ -248,7 +297,9 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
     public override string Info()
     {
-        return "Class: Stackmon \nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        if(ally)
+        return name + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        return "Enemy " + name  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
     }
     
 }
