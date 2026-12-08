@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     
     bool finishStart = false;
     [SerializeField] CardPack _cardPack;
-    [SerializeField] FTA_CardBaseScript _enemySpawns;
+    [SerializeField] FTA_StackmonBase _enemySpawns;
     List<CardPack> _cardPacks;
     List<FTA_CardBaseScript> _cards;
 
@@ -218,7 +218,8 @@ public class GameManager : MonoBehaviour
 
     void SpawnEnemy(float posX, float posY)
     {
-        Instantiate(_enemySpawns,  new Vector3(posX, posY, 0), Quaternion.identity);
+        FTA_StackmonBase newEnemy = Instantiate(_enemySpawns, new Vector3(posX, posY, 0), Quaternion.identity);
+        newEnemy.scaling(_round);
     }
 
     public void AddInformation(FTA_CardBaseScript card)
