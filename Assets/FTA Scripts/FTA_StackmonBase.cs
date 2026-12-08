@@ -24,6 +24,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     int attack;
     [SerializeField] int exp;
     [SerializeField] int stage = 0;
+
+    [SerializeField] CardPack cardPack;
     
     protected override void Start()
     {
@@ -179,6 +181,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             this.IsBusy();
             Destroy(enemy.gameObject);
+            enemy.DropItem();
             return;
         }
         Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
@@ -215,6 +218,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public void Attack(FTA_StackmonBase enemy)
     {
         enemy.hitPoints -= this.attack * GetElementMultiplier(this.stackmonType, enemy.stackmonType);
+        enemy._gameManager.SpawnDamageNumber(this.attack, enemy.transform.position);
     }
 
     private int GetElementMultiplier(StackType attackType, StackType defendType)
@@ -229,8 +233,20 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         };
     }
 
+    private void DropItem()
+    {
+        int dropProb = Random.Range(0, 100);
+        if (dropProb > 70)
+        {
+            _gameManager.SpawnCardPack(this.transform.position.x, this.transform.position.y);
+        }
+
+    }
+    
+
     public override string Info()
     {
         return "Class: Stackmon \nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
     }
+    
 }

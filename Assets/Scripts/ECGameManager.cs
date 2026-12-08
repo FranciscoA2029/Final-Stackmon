@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
     
     Vector2 WorldMousePos;
     Vector2 ScreenMousePos;
-
+    
     bool finishStart = false;
     [SerializeField] CardPack _cardPack;
     [SerializeField] FTA_CardBaseScript _enemySpawns;
@@ -21,20 +21,28 @@ public class GameManager : MonoBehaviour
     List<FTA_CardBaseScript> _cards;
 
     //timer attributes
-    float _time = 0;
+    float _time = 20;
     [SerializeField] float _timeMax;
     [SerializeField] float _timeStep;
 
-    int _round;
-    float spacing = 2f;
+    float _startTime = 0;
+    float _startTimeMax = 3;
+    float _startTimeStep = 1;
+    
+    int _tutorialSteps = 0;
 
+    int _round;
+    
+    float spacing = 2f;
     [SerializeField] bool _debug;
     [SerializeField] TextMeshProUGUI _gameText1;
     [SerializeField] TextMeshProUGUI _debugText1;
     [SerializeField] TextMeshProUGUI _cardInfoText1;
     [SerializeField] TextMeshProUGUI _tutorialText1;
 
-    int _tutorialSteps = 0;
+    
+    [SerializeField] private DamagePopup damagePopupPrefab;
+    [SerializeField] private Canvas mainCanvas;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -54,8 +62,8 @@ public class GameManager : MonoBehaviour
         {
             _debugText1.gameObject.SetActive(false);
         }
-        SpawnCardPack(0,0);
-        ResetTimer();
+        SpawnBaseCardPack();
+        //ResetTimer();
     }
 
     // Update is called once per frame
@@ -76,7 +84,7 @@ public class GameManager : MonoBehaviour
             if (_playerInput.actions["Spawn"].triggered)
             {
                 //Debug.Log("X: " + ScreenMousePos.x + ", Y: " + ScreenMousePos.y);
-                SpawnCardPack();
+                SpawnCardPack(ScreenMousePos.x, ScreenMousePos.y);
             }
         }
 
@@ -115,6 +123,12 @@ public class GameManager : MonoBehaviour
             }else if (_cards.Count <= 1 && _tutorialSteps == 3)
             {
                 _tutorialText1.text = "Congradulations! You Have Finished the Tutorial! Try to Survive As Long As Possible! Good Luck!";
+                _startTime += _startTimeStep* Time.deltaTime;
+                if (_startTime >= _startTimeMax)
+                {
+                    finishStart = true;
+                    _tutorialText1.text = "";
+                }
             }
             
         }
@@ -129,16 +143,23 @@ public class GameManager : MonoBehaviour
 
 
 
-    void SpawnCardPack()
+
+
+    void SpawnBaseCardPack()
     {
-        _cardPacks.Add(Instantiate(_cardPack, new Vector3(ScreenMousePos.x, ScreenMousePos.y, 0), Quaternion.identity));
-        Debug.Log(_cardPacks.Count);
+        CardPack newCardPack = Instantiate(_cardPack, new Vector3(0, 0, 0), Quaternion.identity);
+        newCardPack.FillBaseCards();
+        _cardPacks.Add(newCardPack);
+        
     }
 
-    void SpawnCardPack(float posx, float posy)
+    public void SpawnCardPack(float posx, float posy)
     {
-        _cardPacks.Add(Instantiate(_cardPack, new Vector3(posx, posy, 0), Quaternion.identity));
-        //Debug.Log(_cardPacks.Count);
+       
+        
+        CardPack newCardPack = Instantiate(_cardPack, new Vector3(posx,posy, 0), Quaternion.identity);
+        newCardPack.Randomize();
+        _cardPacks.Add(newCardPack);
     }
 
     public void AddCard(FTA_CardBaseScript card)
@@ -160,6 +181,7 @@ public class GameManager : MonoBehaviour
     void UpdateTime()
     {
         _time += _timeStep* Time.deltaTime;
+        
         if (_time >= _timeMax)
         {
             _time = 0;
@@ -185,6 +207,11 @@ public class GameManager : MonoBehaviour
     void TextUpdate()
     {
         _gameText1.text = "Round " + _round;
+        if (finishStart)
+        {
+            _gameText1.text += "\nNext Round Starts in: " + (_timeMax - (int)_time);
+        }
+
         _gameText1.text += "\nHealth: " + _playerHealth;
         _debugText1.text = "Total Cards on Field: " + _cards.Count;
     }
@@ -206,6 +233,28 @@ public class GameManager : MonoBehaviour
     public void ResetInformationString()
     {
         _cardInfoText1.gameObject.SetActive(false);
+    }
+    
+    public void SpawnDamageNumber(int damageAmount, Vector3 enemyWorldPosition)
+    {
+        // 1. Convert 2D world position to screen pixel position
+        Vector3 screenPosition = Camera.main.WorldToScreenPoint(enemyWorldPosition);
+
+        // 2. Instantiate directly inside the Screen Space Canvas
+        DamagePopup popup = Instantiate(damagePopupPrefab, mainCanvas.transform);
+
+        // 3. Position the UI element and start its fall
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            mainCanvas.transform as RectTransform,
+            screenPosition,
+            mainCanvas.worldCamera,
+            out Vector2 localPoint
+        );
+        popup.GetComponent<RectTransform>().anchoredPosition = localPoint;
+        
+
+        popup.Setup(damageAmount);
     }
 
 }
