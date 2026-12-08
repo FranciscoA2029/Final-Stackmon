@@ -35,7 +35,7 @@ public class FTA_StationBehavior : FTA_CardBaseScript
     {
         if (produceAmount > 0)
         {
-            int nextBerryProduced = Random.Range(1, 6);
+            int nextBerryProduced = Random.Range(1, 7);
             switch (interacterType)
             {
                 case FTA_StackmonBase.StackType.Fire:

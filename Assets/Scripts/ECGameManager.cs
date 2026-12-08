@@ -219,7 +219,7 @@ public class GameManager : MonoBehaviour
     void SpawnEnemy(float posX, float posY)
     {
         FTA_StackmonBase newEnemy = Instantiate(_enemySpawns, new Vector3(posX, posY, 0), Quaternion.identity);
-        newEnemy.scaling(_round);
+        newEnemy.Scaling(_round);
     }
 
     public void AddInformation(FTA_CardBaseScript card)

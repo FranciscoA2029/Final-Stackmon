@@ -23,7 +23,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     
     int nextStackmonType;
     StackType stackmonType;
-    NameType name;
+    NameType stackmonName;
     [SerializeField] bool ally;
 
     [SerializeField] Sprite[] stackmonSprites;
@@ -57,30 +57,33 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
     protected virtual void DetermineStackmonTypeID()
     {
-        nextStackmonType = Random.Range(0, 3);
-        GetComponent<SpriteRenderer>().sprite = stackmonSprites[nextStackmonType];
+        nextStackmonType = Random.Range(0, 4);
         switch (nextStackmonType)
         {
             case 0:
                 stackmonType = StackType.Fire;
-                name = NameType.Slugma;
+                stackmonName = NameType.Slugma;
+                GetComponent<SpriteRenderer>().sprite = stackmonSprites[0];
                 break;
             case 1:
                 stackmonType = StackType.Water;
-                name = NameType.Spheal;
+                stackmonName = NameType.Spheal;
+                GetComponent<SpriteRenderer>().sprite = stackmonSprites[3];
                 break;
             case 2:
                 stackmonType = StackType.Grass;
-                name = NameType.Sewaddle;
+                stackmonName = NameType.Sewaddle;
+                GetComponent<SpriteRenderer>().sprite = stackmonSprites[6];
                 break;
             case 3:
                 stackmonType = StackType.Normal;
-                name = NameType.Rattata;
+                stackmonName = NameType.Rattata;
+                GetComponent<SpriteRenderer>().sprite = stackmonSprites[9];
                 break;
         }
     }
 
-    public void scaling(int round)
+    public void Scaling(int round)
     {
         this.attack += (int)(round-1)/4;
         this.hitPoints += round-1;
@@ -100,47 +103,55 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         switch (stage)
         {
             case 0:
-                hitPoints = Random.Range(4, 6);
+                hitPoints = Random.Range(4, 7);
                 maxHitPoints = hitPoints;
-                attack = Random.Range(2, 3);
+                attack = Random.Range(2, 4);
                 break;
             case 1:
-                hitPoints = Random.Range(8, 13);
+                hitPoints = Random.Range(8, 14);
                 maxHitPoints = hitPoints;
-                attack = Random.Range(4, 5);
+                attack = Random.Range(4, 6);
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        name = NameType.Magcargo;
+                        stackmonName = NameType.Magcargo;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[1];
                         break;
                     case StackType.Water:
-                        name = NameType.Sealeo;
+                        stackmonName = NameType.Sealeo;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[4];
                         break;
                     case StackType.Grass:
-                        name = NameType.Swadloon;
+                        stackmonName = NameType.Swadloon;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[7];
                         break;
                     case StackType.Normal:
-                        name = NameType.Raticate;
+                        stackmonName = NameType.Raticate;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[10];
                         break;
                 }
                 break;
             case 2:
-                hitPoints = Random.Range(15, 22);
+                hitPoints = Random.Range(15, 23);
                 maxHitPoints = hitPoints;
-                attack = Random.Range(6, 8);
+                attack = Random.Range(6, 9);
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        name = NameType.Escargeant;
+                        stackmonName = NameType.Escargeant;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[2];
                         break;
                     case StackType.Water:
-                        name = NameType.Walrein;
+                        stackmonName = NameType.Walrein;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[5];
                         break;
                     case StackType.Grass:
-                        name = NameType.Leavanny;
+                        stackmonName = NameType.Leavanny;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[8];
                         break;
                     case StackType.Normal:
-                        name = NameType.RatiKing;
+                        stackmonName = NameType.RatiKing;
+                        GetComponent<SpriteRenderer>().sprite = stackmonSprites[11];
                         break;
                 }
                 break;
@@ -284,8 +295,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
     private void DropItem()
     {
-        int dropProb = Random.Range(0, 100);
-        if (dropProb > 70)
+        int dropProb = Random.Range(0, 101);
+        if (dropProb > 55)
         {
             _gameManager.SpawnCardPack(this.transform.position.x, this.transform.position.y);
         }
@@ -296,8 +307,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     public override string Info()
     {
         if(ally)
-        return name + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
-        return "Enemy " + name  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        return stackmonName + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+        return "Enemy " + stackmonName  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
     }
     
 }
