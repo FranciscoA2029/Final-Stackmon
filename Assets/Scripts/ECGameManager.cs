@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] FTA_StackmonBase _enemySpawns;
     List<CardPack> _cardPacks;
     List<FTA_CardBaseScript> _cards;
+    List<FTA_StackmonBase> _enemies;
 
     //timer attributes
     float _time = 20;
@@ -51,6 +52,7 @@ public class GameManager : MonoBehaviour
         _playerInput = GetComponent<PlayerInput>();
         _cardPacks = new  List<CardPack>();
         _cards = new List<FTA_CardBaseScript>();
+        _enemies = new List<FTA_StackmonBase>();
         _gameText1.text = "Pre-Round";
         _gameText1.text += "\nHealth: " + _playerHealth;
         if (_debug)
@@ -173,6 +175,13 @@ public class GameManager : MonoBehaviour
         _cards.Remove(card);
     }
 
+    public void DeleteEnemies(FTA_StackmonBase card)
+    {
+        _enemies.Remove(card);
+    }
+    
+    
+
     void RestartLevel()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -197,10 +206,11 @@ public class GameManager : MonoBehaviour
     void UpdateRound()
     {
         _round++;
+        UpdateHealth();
         for (int i = 0; i < _round; i++)
         {
             float _x = (i - (_round - 1) / 2f) * spacing;
-            SpawnEnemy(_x, -3.5f);
+            SpawnEnemy(_x, -3f);
         }
     }
 
@@ -220,6 +230,7 @@ public class GameManager : MonoBehaviour
     {
         FTA_StackmonBase newEnemy = Instantiate(_enemySpawns, new Vector3(posX, posY, 0), Quaternion.identity);
         newEnemy.scaling(_round);
+        _enemies.Add(newEnemy);
     }
 
     public void AddInformation(FTA_CardBaseScript card)
@@ -256,6 +267,14 @@ public class GameManager : MonoBehaviour
         
 
         popup.Setup(damageAmount);
+    }
+
+    void UpdateHealth()
+    {
+        if (_enemies.Count > 0)
+        {
+            _playerHealth-=_enemies.Count;
+        }
     }
 
 }
