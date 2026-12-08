@@ -117,7 +117,7 @@ public class CardPack : MonoBehaviour
         _cardsInclude.Add(AllyCard);
         _cardsInclude.Add(BerryBushCard);
         _cardsInclude.Add(BerryBushCard);
-        Debug.Log("Count: " + _cardsInclude.Count);
+        //Debug.Log("Count: " + _cardsInclude.Count);
     }
 
 
@@ -128,7 +128,7 @@ public class CardPack : MonoBehaviour
         //     Random.Range(transform.position.y-2, transform.position.y+2),0), Quaternion.identity));
         for (int i = 0; i < _cardsInclude.Count; i++)
         {
-            Debug.Log("Spawning Cards");
+            //Debug.Log("Spawning Cards");
             _gameManager.AddCard(Instantiate(_cardsInclude[i], new Vector3(Random.Range(transform.position.x - 2, transform.position.x + 2),
                 Random.Range(transform.position.y - 2, transform.position.y + 2), 0), Quaternion.identity));
             
