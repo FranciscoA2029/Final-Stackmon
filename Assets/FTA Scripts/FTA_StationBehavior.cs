@@ -42,16 +42,16 @@ public class FTA_StationBehavior : FTA_CardBaseScript
                     switch (nextBerryProduced)
                     {
                         case >= 1 and <= 3:
-                            SpawnOccaBerry();
+                            SpawnBerryFromBush(0);
                             break;
                         case 4:
-                            SpawnPashoBerry();
+                            SpawnBerryFromBush(1);
                             break;
                         case 5:
-                            SpawnRindoBerry();
+                            SpawnBerryFromBush(2);
                             break;
                         case 6:
-                            SpawnChilanBerry();
+                            SpawnBerryFromBush(3);
                             break;
                     }
 
@@ -61,16 +61,16 @@ public class FTA_StationBehavior : FTA_CardBaseScript
                     switch (nextBerryProduced)
                     {
                         case 1:
-                            SpawnOccaBerry();
+                            SpawnBerryFromBush(0);
                             break;
                         case >= 2 and <= 4:
-                            SpawnPashoBerry();
+                            SpawnBerryFromBush(1);
                             break;
                         case 5:
-                            SpawnRindoBerry();
+                            SpawnBerryFromBush(2);
                             break;
                         case 6:
-                            SpawnChilanBerry();
+                            SpawnBerryFromBush(3);
                             break;
                     }
 
@@ -80,16 +80,16 @@ public class FTA_StationBehavior : FTA_CardBaseScript
                     switch (nextBerryProduced)
                     {
                         case 1:
-                            SpawnOccaBerry();
+                            SpawnBerryFromBush(0);
                             break;
                         case 2:
-                            SpawnPashoBerry();
+                            SpawnBerryFromBush(1);
                             break;
                         case >= 3 and <= 5:
-                            SpawnRindoBerry();
+                            SpawnBerryFromBush(2);
                             break;
                         case 6:
-                            SpawnChilanBerry();
+                            SpawnBerryFromBush(3);
                             break;
                     }
 
@@ -99,19 +99,18 @@ public class FTA_StationBehavior : FTA_CardBaseScript
                     switch (nextBerryProduced)
                     {
                         case 1:
-                            SpawnOccaBerry();
+                            SpawnBerryFromBush(0);
                             break;
                         case 2:
-                            SpawnPashoBerry();
+                            SpawnBerryFromBush(1);
                             break;
                         case 3:
-                            SpawnRindoBerry();
+                            SpawnBerryFromBush(2);
                             break;
                         case >= 4 and <= 6:
-                            SpawnChilanBerry();
+                            SpawnBerryFromBush(3);
                             break;
                     }
-
                     break;
             }
             produceAmount--;
@@ -124,39 +123,12 @@ public class FTA_StationBehavior : FTA_CardBaseScript
 
     }
 
-    protected void SpawnOccaBerry()
-    {
-        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
-                                      Random.Range(transform.position.y-1, transform.position.y+1), 0);
-        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
-        newBerry.Initialize(0);
-        _gameManager.AddCard(newBerry);
-    }
-
-    protected void SpawnPashoBerry()
+    protected void SpawnBerryFromBush(int berryIdentity)
     {
         Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
             Random.Range(transform.position.y-1, transform.position.y+1), 0);
         FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
-        newBerry.Initialize(1);
-        _gameManager.AddCard(newBerry);
-    }
-
-    protected void SpawnRindoBerry()
-    {
-        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
-            Random.Range(transform.position.y-1, transform.position.y+1), 0);
-        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
-        newBerry.Initialize(2);
-        _gameManager.AddCard(newBerry);
-    }
-
-    protected void SpawnChilanBerry()
-    {
-        Vector3 randPos = new Vector3(Random.Range(transform.position.x-1, transform.position.x+1), 
-            Random.Range(transform.position.y-1, transform.position.y+1), 0);
-        FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
-        newBerry.Initialize(3);
+        newBerry.Initialize(berryIdentity);
         _gameManager.AddCard(newBerry);
     }
     
