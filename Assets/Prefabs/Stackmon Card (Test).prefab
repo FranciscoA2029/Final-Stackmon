@@ -154,9 +154,17 @@ MonoBehaviour:
   ally: 1
   stackmonSprites:
   - {fileID: 4546216222839700339, guid: 2a8f3ba5e8546dd40a098e537a35df86, type: 3}
+  - {fileID: -7110062299922163855, guid: db7ff50987ef73542a3c797d3c2278af, type: 3}
+  - {fileID: 4069780495804024496, guid: ba7067973a7215f4ba7e472a264a54f4, type: 3}
   - {fileID: -189476731129163365, guid: 432cd2283307a734ab233b04f6a7648a, type: 3}
+  - {fileID: 8785034863198750711, guid: 8eb6724e1c8bcc344816ba4bd023ee74, type: 3}
+  - {fileID: -8287650901645349780, guid: 0aafcf8fb8d4f124786585be43281b3a, type: 3}
   - {fileID: -1254461433227889503, guid: 08e0e9062acdd8a46a155c5d35df2229, type: 3}
+  - {fileID: -7507907947608166738, guid: 63c1a66ef72f74642bdf1a815bc3d8de, type: 3}
+  - {fileID: 1273358426504498224, guid: 3bcd1dc8ba55e1c4db31295a57f23aed, type: 3}
   - {fileID: 7640722206417003993, guid: 6801306a0341a0848bb0814a69254ccf, type: 3}
+  - {fileID: -2795693140052960006, guid: 2c0f7a0b73ff5124da2c8c194ccca2da, type: 3}
+  - {fileID: 8460401497469694435, guid: a63fab303b6b75649b533f06820ccf30, type: 3}
   exp: 0
   stage: 0
   cardPack: {fileID: 6259530561019534385, guid: 14595808ca7dc4748a1e5b82f1cb42c8, type: 3}
