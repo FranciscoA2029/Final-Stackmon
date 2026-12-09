@@ -27,6 +27,12 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     StackType stackmonType;
     NameType stackmonName;
     [SerializeField] bool ally;
+    
+    //Sound Stuff
+    public AudioSource audioSource;
+    
+    public AudioClip popSoundClip;
+    public AudioClip evoSoundClip;
 
     [SerializeField] Sprite[] stackmonSprites;
     
@@ -41,13 +47,10 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     protected override void Start()
     {
         base.Start();
-
         DetermineStackmonTypeID();
         DetermineStackmonStats();
-
         exp = 0;
         //If Hungry Feeding()
-
     }
 
     protected override void Update()
@@ -164,8 +167,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
             stage++;
             exp -= levelUpMargin1;
             DetermineStackmonStats();
-            
-            // CHANGE SPRITE INTO NEXT STAGE
+            audioSource.generator = evoSoundClip;
+            audioSource.PlayOneShot(evoSoundClip);
         }
 
         if (exp >= 3 * levelUpMargin1 && stage == 1)
@@ -173,7 +176,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
             stage++;
             exp -= 3 * levelUpMargin1;
             DetermineStackmonStats();
-            // CHANGE SPRITE INTO NEXT STAGE
+            audioSource.generator = evoSoundClip;
+            audioSource.PlayOneShot(evoSoundClip);
         }
 
     }
@@ -235,12 +239,16 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         if (this.hitPoints <= 0)
         {
             enemy.IsBusy();
+            audioSource.generator = popSoundClip;
+            audioSource.PlayOneShot(popSoundClip);
             Destroy(this.gameObject);
             enemy.GetComponent<SpriteRenderer>().flipY = false;
             return;
         }else if (enemy.hitPoints <= 0)
         {
             this.IsBusy();
+            audioSource.generator = popSoundClip;
+            audioSource.PlayOneShot(popSoundClip);
             _gameManager.DeleteEnemies(enemy);
             enemy.DropItem();
             Destroy(enemy.gameObject);

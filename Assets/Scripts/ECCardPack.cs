@@ -23,6 +23,10 @@ public class CardPack : MonoBehaviour
     
     private GameManager _gameManager;
     
+    //Pack sound stuff;
+    public AudioSource audioSource;
+    public AudioClip drawSoundClip;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -81,6 +85,7 @@ public class CardPack : MonoBehaviour
             if (hitCollider != null && hitCollider == this.GetComponent<BoxCollider2D>())
             {
                 spawnCard();
+                audioSource.PlayOneShot(drawSoundClip);
                 Destroy(this.gameObject);
                 
             }
