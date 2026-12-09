@@ -537,6 +537,17 @@
                 },
                 {
                     "name": "",
+                    "id": "badb732d-5236-4197-b682-7b5f11b384d5",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "cccd520b-6b1a-408c-806c-d66208a16dc7",
                     "path": "<Keyboard>/z",
                     "interactions": "",
