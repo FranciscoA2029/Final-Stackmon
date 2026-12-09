@@ -14,16 +14,16 @@ public class GameManager : MonoBehaviour
     Vector2 WorldMousePos;
     Vector2 ScreenMousePos;
     
-    bool finishStart = false;
+    static bool finishStart = false;
     [SerializeField] CardPack _cardPack;
     [SerializeField] FTA_StackmonBase _enemySpawns;
     List<CardPack> _cardPacks;
     List<FTA_CardBaseScript> _cards;
     List<FTA_StackmonBase> _enemies;
-
+    
 
     //timer attributes
-    float _time = 20;
+    float _time = 0;
     [SerializeField] float _timeMax;
     [SerializeField] float _timeStep;
 
@@ -41,7 +41,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI _debugText1;
     [SerializeField] TextMeshProUGUI _cardInfoText1;
     [SerializeField] TextMeshProUGUI _tutorialText1;
-
+    
+    [SerializeField] GameObject _gameOverPanel;
+    [SerializeField] TextMeshProUGUI _gameOverSummaryText;
     
     [SerializeField] private DamagePopup damagePopupPrefab;
     [SerializeField] private Canvas mainCanvas;
@@ -65,6 +67,7 @@ public class GameManager : MonoBehaviour
         {
             _debugText1.gameObject.SetActive(false);
         }
+        _gameOverPanel.SetActive(false);
         SpawnBaseCardPack();
         //ResetTimer();
     }
@@ -78,7 +81,7 @@ public class GameManager : MonoBehaviour
         
         if (_playerInput.actions["Restart"].triggered)
         {
-            Debug.Log("restarting");
+            //Debug.Log("restarting");
             RestartLevel();
         }
 
@@ -132,6 +135,8 @@ public class GameManager : MonoBehaviour
                     finishStart = true;
                     _tutorialText1.text = "";
                 }
+
+                _time = _timeMax;
             }
             
         }
@@ -178,7 +183,9 @@ public class GameManager : MonoBehaviour
 
     void RestartLevel()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        _time = 0;
     }
 
     void UpdateTime()
@@ -238,9 +245,19 @@ public class GameManager : MonoBehaviour
         if (_enemies.Count > 0)
         {
             _playerHealth-=_enemies.Count;
+            if (_playerHealth <= 0)
+            {
+                GameOver();
+            }
         }
     }
 
+    void GameOver()
+    {
+        _gameOverPanel.SetActive(true);
+        _gameOverSummaryText.text = "Game Over! \nCongrats! You've Survived " + _round + " Rounds!\n Press 'R' to Restart!";
+        Time.timeScale = 0f;
+    }
 
     public void AddInformation(FTA_CardBaseScript card)
     {
