@@ -254,8 +254,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
             Destroy(enemy.gameObject);
             return;
         }
-        Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
-        Debug.Log("Ally Attack" + this.attack + ", Enemy Attack: " + enemy.attack);
+        //Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
+        //Debug.Log("Ally Attack" + this.attack + ", Enemy Attack: " + enemy.attack);
         await Awaitable.WaitForSecondsAsync(2f);
         goTurn(enemy);
     }

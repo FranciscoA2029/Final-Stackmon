@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Security.Cryptography;
 using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class FTA_BerryBase : FTA_CardBaseScript
