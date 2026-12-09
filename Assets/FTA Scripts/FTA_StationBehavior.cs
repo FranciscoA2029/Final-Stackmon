@@ -30,7 +30,6 @@ public class FTA_StationBehavior : FTA_CardBaseScript
         
     }
     
-
     public void DoStationFunction(FTA_StackmonBase.StackType interacterType)
     {
         if (produceAmount > 0)

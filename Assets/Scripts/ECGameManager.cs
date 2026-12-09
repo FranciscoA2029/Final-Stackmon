@@ -48,6 +48,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private DamagePopup damagePopupPrefab;
     [SerializeField] private Canvas mainCanvas;
     
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip lossSoundClip;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -254,6 +256,7 @@ public class GameManager : MonoBehaviour
 
     void GameOver()
     {
+        audioSource.PlayOneShot(lossSoundClip);
         _gameOverPanel.SetActive(true);
         _gameOverSummaryText.text = "Game Over! \nCongrats! You've Survived " + _round + " Rounds!\n Press 'R' to Restart!";
         Time.timeScale = 0f;
@@ -291,7 +294,6 @@ public class GameManager : MonoBehaviour
         );
         popup.GetComponent<RectTransform>().anchoredPosition = localPoint;
         
-
         popup.Setup(damageAmount);
     }
 
