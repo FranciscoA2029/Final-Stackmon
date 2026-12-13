@@ -90,6 +90,7 @@ public class FTA_CardBaseScript : MonoBehaviour
                 currentlyDraggedCard = this;
                 this.GetComponent<SpriteRenderer>().sortingOrder = 10;
                 dragOffset = (Vector2)transform.position - mouseWorldPos;
+                StopAllCoroutines();
             }
         }
 

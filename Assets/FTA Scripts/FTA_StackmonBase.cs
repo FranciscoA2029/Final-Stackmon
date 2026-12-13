@@ -184,34 +184,36 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
     protected override void checkInteraction(FTA_CardBaseScript otherCard, bool drop)
     {
-        switch (otherCard)
+        if (this.ally)
         {
-            case FTA_StackmonBase stackmon:
-                if (stackmon.CheckAlly()&&this.ally)
-                {
-                    stackmon.GetComponent<SpriteRenderer>().color = Color.green;
-                    //do ally stuff
-                }
-                else if(!stackmon.CheckAlly()&&this.ally)
-                {
-                    stackmon.GetComponent<SpriteRenderer>().color = Color.red;
+            switch (otherCard)
+            {
+                case FTA_StackmonBase stackmon:
+                    if (stackmon.CheckAlly() && this.ally)
+                    {
+                        stackmon.GetComponent<SpriteRenderer>().color = Color.green;
+                        //do ally stuff
+                    }
+                    else if (!stackmon.CheckAlly() && this.ally)
+                    {
+                        stackmon.GetComponent<SpriteRenderer>().color = Color.red;
+                        if (drop)
+                        {
+                            Combat(stackmon);
+                        }
+                        //do enemy battle stuff
+                    }
+                    break;
+                case FTA_StationBehavior station:
+                    station.GetComponent<SpriteRenderer>().color = Color.green;
                     if (drop)
                     {
-                        Combat(stackmon);
+                        //Debug.Log("interacting");
+                        StartCoroutine(WorkForBerry(station));
                     }
-                    //do enemy battle stuff
-                }
 
-                break;
-            case FTA_StationBehavior station:
-                station.GetComponent<SpriteRenderer>().color = Color.green;
-                if (drop)
-                {
-                    //Debug.Log("interacting");
-                    station.DoStationFunction(stackmonType);
-                }
-
-                break;
+                    break;
+            }
         }
 
     }
@@ -254,8 +256,8 @@ public class FTA_StackmonBase : FTA_CardBaseScript
             Destroy(enemy.gameObject);
             return;
         }
-        Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
-        Debug.Log("Ally Attack" + this.attack + ", Enemy Attack: " + enemy.attack);
+        //Debug.Log("Ally HP:  " + this.hitPoints + ", Enemy HP: " + enemy.hitPoints);
+        //Debug.Log("Ally Attack" + this.attack + ", Enemy Attack: " + enemy.attack);
         await Awaitable.WaitForSecondsAsync(2f);
         goTurn(enemy);
     }
@@ -309,6 +311,17 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         if (dropProb > 55)
         {
             _gameManager.SpawnCardPack(this.transform.position.x, this.transform.position.y);
+        }
+
+    }
+
+    IEnumerator WorkForBerry(FTA_StationBehavior berryStation)
+    {
+        while (berryStation.produceAmount > 0)
+        {
+            //Debug.Log("producing");
+            yield return new WaitForSeconds(2f);
+            berryStation.DoStationFunction(this.stackmonType);
         }
 
     }
