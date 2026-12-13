@@ -126,7 +126,7 @@ public class FTA_StationBehavior : FTA_CardBaseScript
     protected void SpawnBerryFromBush(int berryIdentity)
     {
         float minRadius = 1.0f;
-        float maxRadius = 2.0f;
+        float maxRadius = 1.5f;
 
         // Pick a random direction (0 to 360 degrees in radians)
         float angle = Random.Range(0f, Mathf.PI * 2f);
