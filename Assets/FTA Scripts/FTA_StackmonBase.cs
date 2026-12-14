@@ -43,6 +43,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
     [SerializeField] int stage = 0;
 
     [SerializeField] CardPack cardPack;
+
     
     protected override void Start()
     {
@@ -325,13 +326,22 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         }
 
     }
-    
 
     public override string Info()
     {
         if(ally)
         return stackmonName + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
         return "Enemy " + stackmonName  + "\nType: " + stackmonType + " \nHP: " + this.hitPoints + "\nATK: " + this.attack;
+    }
+
+    public override float GetHP()
+    {
+        
+        Debug.Log("hit points: " + hitPoints);
+        Debug.Log("max hit points " + maxHitPoints);
+        float remain = (float)hitPoints / (float)maxHitPoints;
+        Debug.Log("percent: " + remain);
+        return remain;
     }
     
 }

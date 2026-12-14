@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 
 public class FTA_CardBaseScript : MonoBehaviour
@@ -34,7 +35,9 @@ public class FTA_CardBaseScript : MonoBehaviour
     Vector2 mouseScreenPos;
 
     protected GameManager _gameManager;
-        
+    
+    public Slider hpSlider;
+    
     protected virtual void Start()
     {
         UpdateMousePosition();
@@ -168,5 +171,10 @@ public class FTA_CardBaseScript : MonoBehaviour
     public virtual string Info()
     {
         return null;
+    }
+
+    public virtual float GetHP()
+    {
+        return -1f;
     }
 }

@@ -4,6 +4,7 @@ using NUnit.Framework;
 using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
+using UnityEngine.UI;
 
 public class FTA_StationBehavior : FTA_CardBaseScript
 {
@@ -14,6 +15,7 @@ public class FTA_StationBehavior : FTA_CardBaseScript
     
     [SerializeField] FTA_BerryBase _berryDrop;
 
+    [SerializeField] Slider timeSlider;
     
         
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -139,6 +141,15 @@ public class FTA_StationBehavior : FTA_CardBaseScript
         FTA_BerryBase newBerry = Instantiate(_berryDrop, randPos, Quaternion.identity);
         newBerry.Initialize(berryIdentity);
         _gameManager.AddCard(newBerry);
+    }
+
+    //lerp the slider fill value 
+    //need to better tie this to the coroutine in StackmonBase
+    //ethan's suggestion: start a timer in StackmonBase
+    //that runs here
+    public void IncSlider()
+    {
+        timeSlider.value = Mathf.Lerp(1, 0, 0.1f * Time.deltaTime);
     }
     
 

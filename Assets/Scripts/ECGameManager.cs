@@ -51,6 +51,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] AudioSource audioSource;
     [SerializeField] AudioClip lossSoundClip;
 
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -265,6 +266,11 @@ public class GameManager : MonoBehaviour
         string cardInfo = card.Info();
         _cardInfoText1.gameObject.SetActive(true);
         _cardInfoText1.text = cardInfo;
+        if (card.GetHP() != -1)
+        {
+            Debug.Log(card.hpSlider.value);
+            card.hpSlider.value = (float)card.GetHP();
+        }
         _cardInfoText1.transform.position = new Vector3(card.transform.position.x, card.transform.position.y-1.35f, 0);
 
     }
