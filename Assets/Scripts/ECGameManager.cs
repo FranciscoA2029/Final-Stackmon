@@ -165,8 +165,6 @@ public class GameManager : MonoBehaviour
 
     public void SpawnCardPack(float posx, float posy)
     {
-       
-        
         CardPack newCardPack = Instantiate(_cardPack, new Vector3(posx,posy, 0), Quaternion.identity);
         newCardPack.Randomize();
         _cardPacks.Add(newCardPack);
