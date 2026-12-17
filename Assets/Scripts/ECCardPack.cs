@@ -97,7 +97,7 @@ public class CardPack : MonoBehaviour
     public void Randomize()
     {
         _cardsInclude.Clear();
-        int count = Random.Range(1, 3);
+        int count = Random.Range(2, 4);
         for (int i = 0; i < count; i++)
         {
             int j = Random.Range(0, 10);
