@@ -109,28 +109,27 @@ public class GameManager : MonoBehaviour
             
             if (_tutorialSteps == 0)
             {
-                _tutorialText1.transform.position = new Vector3(0, -4, 0);
+                _tutorialText1.transform.position = new Vector3(0, -3, 0);
                 _tutorialText1.text =
-                    "Welcome to Stackmons! \nRight Click on the Card Pack to Unlock Your First Stackmon!";
+                    "Welcome to Stackmon! \nRight click on the Card Pack \nto unlock your first Stackmon!";
                 _tutorialText1.gameObject.SetActive(true);
                 _tutorialSteps++;
-
             }
             else if (_cards.Count == 3 && _tutorialSteps == 1)
             {
                 _tutorialText1.text =
-                    "Good Job! \n Now Drag Your New Stackmon on Top of a Bush Card to Get Berries!";
+                    "Good Job! \n Now drag your new Stackmon on top \nof a bush card to get berries! \n(Wait for a few seconds)";
                 _tutorialSteps++;
             }else if (_cards.Count > 3 && _tutorialSteps == 2)
             {
-                _tutorialText1.text = "Now Drag the Berry Card on Top of Your Stackmon to Feed it!"+
-                                      "\n Feeding Stackmon Will Increase Its XP! \n If Your Stackmon Has Enough HP, It'll Evolve and Grow Stronger!"+
-                                      "\nTry Feeding Your Stackmon All The Berries!"
+                _tutorialText1.text = "Now drag the berry card on top of your Stackmon to feed it!"+
+                                      "\n Feeding Stackmon will increase their Exp, making it grow stronger!"+
+                                      "\nTry feeding berries to your Stackmon!"
                                       ;
                 _tutorialSteps++;
             }else if (_cards.Count <= 1 && _tutorialSteps == 3)
             {
-                _tutorialText1.text = "Congradulations! You Have Finished the Tutorial! Try to Survive As Long As Possible! Good Luck!";
+                _tutorialText1.text = "Congratulations! You have finished the tutorial! \nTry to survive as long as possible! Good luck!";
                 _startTime += _startTimeStep* Time.deltaTime;
                 if (_startTime >= _startTimeMax)
                 {
@@ -224,8 +223,7 @@ public class GameManager : MonoBehaviour
             _gameText1.text += "\nNext Round Starts in: " + (_timeMax - (int)_time);
         }
 
-        _gameText1.text += "\nHealth: " + _playerHealth;
-        _debugText1.text = "Total Cards on Field: " + _cards.Count;
+        _gameText1.text += "\nHealth: " + _playerHealth + "\nCards on Field: " + _cards.Count;
     }
 
     void SpawnEnemy(float posX, float posY)
@@ -265,7 +263,7 @@ public class GameManager : MonoBehaviour
         string cardInfo = card.Info();
         _cardInfoText1.gameObject.SetActive(true);
         _cardInfoText1.text = cardInfo;
-        _cardInfoText1.transform.position = new Vector3(card.transform.position.x, card.transform.position.y-1.35f, 0);
+        _cardInfoText1.transform.position = new Vector3(card.transform.position.x, card.transform.position.y-3f, 0);
 
     }
 
