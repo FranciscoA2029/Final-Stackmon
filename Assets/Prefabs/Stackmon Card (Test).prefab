@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.13333334}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.20000002}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -138,7 +138,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!114 &763932932070381249
 MonoBehaviour:
@@ -157,18 +157,18 @@ MonoBehaviour:
   popSoundClip: {fileID: 8300000, guid: 6f1fde4856ef86149af4216376745f4b, type: 3}
   evoSoundClip: {fileID: 8300000, guid: a91b572d09c7a0d4f86742c797ab993d, type: 3}
   stackmonSprites:
-  - {fileID: 4546216222839700339, guid: 2a8f3ba5e8546dd40a098e537a35df86, type: 3}
-  - {fileID: -7110062299922163855, guid: db7ff50987ef73542a3c797d3c2278af, type: 3}
-  - {fileID: 4069780495804024496, guid: ba7067973a7215f4ba7e472a264a54f4, type: 3}
-  - {fileID: -189476731129163365, guid: 432cd2283307a734ab233b04f6a7648a, type: 3}
-  - {fileID: 8785034863198750711, guid: 8eb6724e1c8bcc344816ba4bd023ee74, type: 3}
-  - {fileID: -8287650901645349780, guid: 0aafcf8fb8d4f124786585be43281b3a, type: 3}
-  - {fileID: -1254461433227889503, guid: 08e0e9062acdd8a46a155c5d35df2229, type: 3}
-  - {fileID: -7507907947608166738, guid: 63c1a66ef72f74642bdf1a815bc3d8de, type: 3}
-  - {fileID: 1273358426504498224, guid: 3bcd1dc8ba55e1c4db31295a57f23aed, type: 3}
-  - {fileID: 7640722206417003993, guid: 6801306a0341a0848bb0814a69254ccf, type: 3}
-  - {fileID: -2795693140052960006, guid: 2c0f7a0b73ff5124da2c8c194ccca2da, type: 3}
-  - {fileID: 8460401497469694435, guid: a63fab303b6b75649b533f06820ccf30, type: 3}
+  - {fileID: -1881480615590608629, guid: c4106b6a17a3faf45a6ab78fa35c0af4, type: 3}
+  - {fileID: -6200162304896330011, guid: 69f5fc0170293f345812ec38df677c5f, type: 3}
+  - {fileID: 5921323294370533767, guid: d5c2c16cf53db9946ab88711f98a8a7e, type: 3}
+  - {fileID: -2272567043596770683, guid: d0b0a6752c81d274f8593d8b0be1dcfc, type: 3}
+  - {fileID: -9198462820180865575, guid: cd1b3767ebe351f40a57c9012af77c1b, type: 3}
+  - {fileID: -3454703444560599890, guid: 66de7e868a403bf478f3750cfc46f2bb, type: 3}
+  - {fileID: -7695915868018957093, guid: acf661251f219034ebb16cd6aa7aa2bc, type: 3}
+  - {fileID: 609288807234219847, guid: 9d7d2428b0564c449ba440e07518f7c1, type: 3}
+  - {fileID: 5705224731760984177, guid: a70ebabb664bc5f49916877b67c66b3a, type: 3}
+  - {fileID: 184759283567979707, guid: b4af3d78f9e9cf34ea55513a276f9423, type: 3}
+  - {fileID: -875500268730495931, guid: cc3debaaea379644b8a4b36d6d726757, type: 3}
+  - {fileID: 8460401497469694435, guid: 59c1743f63365e445b947b6f7c64528a, type: 3}
   exp: 0
   stage: 0
   cardPack: {fileID: 6259530561019534385, guid: 14595808ca7dc4748a1e5b82f1cb42c8, type: 3}

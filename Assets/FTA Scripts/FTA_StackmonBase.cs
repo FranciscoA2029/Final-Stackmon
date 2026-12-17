@@ -15,10 +15,10 @@ public class FTA_StackmonBase : FTA_CardBaseScript
 
     public enum NameType
     {
-        Slugma, Magcargo, Escargeant,
-        Spheal, Sealeo, Walrein,
-        Sewaddle, Swadloon, Leavanny,
-        Rattata, Raticate, RatiKing,
+        Firbuno, Magdos, Flametres,
+        Fisky, Eely, Sharky,
+        Walkorn, Jogleaf, Flowathon,
+        Bootrat, Ratalty, RatiKing,
     }
 
     int levelUpMargin1 = 100;
@@ -67,22 +67,22 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         {
             case 0:
                 stackmonType = StackType.Fire;
-                stackmonName = NameType.Slugma;
+                stackmonName = NameType.Firbuno;
                 GetComponent<SpriteRenderer>().sprite = stackmonSprites[0];
                 break;
             case 1:
                 stackmonType = StackType.Water;
-                stackmonName = NameType.Spheal;
+                stackmonName = NameType.Fisky;
                 GetComponent<SpriteRenderer>().sprite = stackmonSprites[3];
                 break;
             case 2:
                 stackmonType = StackType.Grass;
-                stackmonName = NameType.Sewaddle;
+                stackmonName = NameType.Walkorn;
                 GetComponent<SpriteRenderer>().sprite = stackmonSprites[6];
                 break;
             case 3:
                 stackmonType = StackType.Normal;
-                stackmonName = NameType.Rattata;
+                stackmonName = NameType.Bootrat;
                 GetComponent<SpriteRenderer>().sprite = stackmonSprites[9];
                 break;
         }
@@ -114,19 +114,19 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        stackmonName = NameType.Magcargo;
+                        stackmonName = NameType.Magdos;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[1];
                         break;
                     case StackType.Water:
-                        stackmonName = NameType.Sealeo;
+                        stackmonName = NameType.Eely;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[4];
                         break;
                     case StackType.Grass:
-                        stackmonName = NameType.Swadloon;
+                        stackmonName = NameType.Jogleaf;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[7];
                         break;
                     case StackType.Normal:
-                        stackmonName = NameType.Raticate;
+                        stackmonName = NameType.Ratalty;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[10];
                         break;
                 }
@@ -138,15 +138,15 @@ public class FTA_StackmonBase : FTA_CardBaseScript
                 switch (stackmonType)
                 {
                     case StackType.Fire:
-                        stackmonName = NameType.Escargeant;
+                        stackmonName = NameType.Flametres;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[2];
                         break;
                     case StackType.Water:
-                        stackmonName = NameType.Walrein;
+                        stackmonName = NameType.Sharky;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[5];
                         break;
                     case StackType.Grass:
-                        stackmonName = NameType.Leavanny;
+                        stackmonName = NameType.Flowathon;
                         GetComponent<SpriteRenderer>().sprite = stackmonSprites[8];
                         break;
                     case StackType.Normal:
@@ -277,7 +277,7 @@ public class FTA_StackmonBase : FTA_CardBaseScript
         this.exp += xp;
         if (this.hitPoints < maxHitPoints)
         {
-            hitPoints += 2;
+            hitPoints += 2 * (stage + 1);
         }
         // Debug.Log(this.exp);
     }
