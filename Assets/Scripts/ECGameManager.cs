@@ -10,7 +10,6 @@ public class GameManager : MonoBehaviour
     int _playerHealth = 10;
     PlayerInput _playerInput;
     
-    
     Vector2 WorldMousePos;
     Vector2 ScreenMousePos;
     
@@ -54,6 +53,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _debug = false;
         _playerInput = GetComponent<PlayerInput>();
         _cardPacks = new  List<CardPack>();
         _cards = new List<FTA_CardBaseScript>();
